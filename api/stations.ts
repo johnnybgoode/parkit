@@ -13,7 +13,7 @@ const parseCoordinate = (value: string | null, limit: number) => {
 };
 
 export const GET = async (request: Request) => {
-  if (!isAuthorized(request)) return json({ error: "Unauthorized" }, 401);
+  if (!isAuthorized(request)) return new Response(null, { status: 401 });
 
   const params = new URL(request.url).searchParams;
   const lat = parseCoordinate(params.get("lat"), 90);
