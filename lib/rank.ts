@@ -8,7 +8,10 @@ export type StationStatus = {
   station_id: string | number;
   is_installed: boolean | number;
   is_returning: boolean | number;
+  is_renting?: boolean | number;
   num_docks_available: number;
+  num_bikes_available?: number;
+  num_ebikes_available?: number;
 };
 
 export type RankedStation = Coordinates & {
@@ -34,7 +37,7 @@ export const distanceMeters = (a: Coordinates, b: Coordinates) => {
 export const score = (distance: number, openDocks: number, config: Config) =>
   distance - config.availabilityWeight * Math.log(openDocks / config.minOpenDocks);
 
-const isActive = (value: boolean | number) => value === true || value === 1;
+export const isActive = (value: boolean | number | undefined) => value === true || value === 1;
 
 export const rankStations = (
   origin: Coordinates,
